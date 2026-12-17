@@ -1,0 +1,13 @@
+{
+  "name": "emo-electronic-machine-intelligence",
+  "version": "1.0.0",
+  "description": "EMO — Electronic Machine Intelligence. Think Beyond. Create Without Limits.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}
