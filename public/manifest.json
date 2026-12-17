@@ -1,0 +1,10 @@
+{
+  "name": "EMO — Electronic Machine Intelligence",
+  "short_name": "EMO AI",
+  "description": "Think Beyond. Create Without Limits.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060B16",
+  "theme_color": "#0B1220",
+  "orientation": "any"
+}
