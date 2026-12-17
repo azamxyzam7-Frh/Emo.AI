@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <title>EMO — Electronic Machine Intelligence</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="/css/emo.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi EMO">
+      <div class="sidebar-header">
+        <a href="#landing" class="brand-logo" data-route="landing">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#emoGrad)" stroke-width="2" />
+              <path d="M10 11H22M10 16H18M10 21H22" stroke="url(#emoGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="22" cy="16" r="2" fill="#06B6D4" />
+              <defs>
+                <linearGradient id="emoGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6" />
+                  <stop offset="1" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">EMO</span>
+            <span class="brand-sub">Machine Intelligence</span>
+          </div>
+        </a>
+        <button id="btnNewChatSidebar" class="btn-primary btn-sm btn-full" type="button">
+          <span>+ Percakapan Baru</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Platform</div>
+        <button class="nav-item active" data-route="landing" type="button">Beranda</button>
+        <button class="nav-item" data-route="chat" type="button">AI Chat</button>
+        <button class="nav-item" data-route="explore" type="button">Explore AI</button>
+
+        <div class="nav-group-label">Studio Spesialis</div>
+        <button class="nav-item" data-route="coding" type="button">Coding Assistant</button>
+        <button class="nav-item" data-route="learning" type="button">Learning Assistant</button>
+        <button class="nav-item" data-route="research" type="button">Research Assistant</button>
+        <button class="nav-item" data-route="creative" type="button">Creative Studio</button>
+        <button class="nav-item" data-route="analysis" type="button">File &amp; Image Analysis</button>
+
+        <div class="nav-group-label">Akun &amp; Sistem</div>
+        <button class="nav-item" data-route="settings" type="button">Settings</button>
+        <button class="nav-item" data-route="profile" type="button">User Profile</button>
+      </nav>
+
+      <div class="sidebar-history">
+        <div class="history-header">
+          <span>Riwayat Chat</span>
+          <span id="historyCount" class="badge-muted">0</span>
+        </div>
+        <input id="historySearchInput" type="search" class="input-search" placeholder="Cari riwayat..." aria-label="Cari riwayat percakapan" />
+        <div id="conversationList" class="conversation-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="sidebarProfileBtn" class="profile-pill" data-route="profile" type="button">
+          <span id="sidebarAvatar" class="avatar-dot">E</span>
+          <span class="profile-pill-meta">
+            <strong id="sidebarUserName">Mode Lokal</strong>
+            <small id="sidebarSyncStatus">Tersimpan di perangkat</small>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="btn-icon mobile-only" type="button" aria-label="Buka menu">☰</button>
+          <div class="topbar-title-group">
+            <h1 id="pageTitle" class="topbar-title">EMO — Electronic Machine Intelligence</h1>
+            <span id="apiStatusPill" class="status-pill">Memeriksa koneksi AI...</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <select id="globalModelSelect" class="select-compact" aria-label="Pilih Model AI">
+            <option value="auto">Auto Router (Smart Free)</option>
+          </select>
+          <button class="btn-ghost btn-sm" data-route="chat" type="button">Buka Chat</button>
+        </div>
+      </header>
+
+      <main class="view-container">
+        <section id="view-landing" class="view active">
+          <div class="hero-panel">
+            <div class="hero-badge">ELECTRONIC MACHINE INTELLIGENCE</div>
+            <h2 class="hero-title">Think Beyond.<br /><span>Create Without Limits.</span></h2>
+            <p class="hero-desc">
+              Platform kecerdasan buatan multifungsi untuk penalaran analitis, rekayasa perangkat lunak, pembelajaran terstruktur, riset berbasis sumber, analisis dokumen &amp; gambar, serta produksi kreatif.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" data-route="chat" type="button">Mulai AI Chat</button>
+              <button class="btn-secondary" data-route="explore" type="button">Jelajahi 8 Kemampuan</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Ekosistem Kecerdasan EMO</h3>
+            <p>Pilih ruang kerja khusus yang terhubung langsung ke mesin AI nyata.</p>
+          </div>
+          <div id="landingCapabilitiesGrid" class="capability-grid"></div>
+        </section>
+
+        <section id="view-chat" class="view view-chat">
+          <div class="chat-toolbar">
+            <div class="chat-toolbar-left">
+              <span id="activeChatTitle" class="chat-active-title">Percakapan Baru</span>
+              <select id="chatModeSelect" class="select-compact" aria-label="Mode Kecerdasan">
+                <option value="general">Mode: General AI</option>
+                <option value="coding">Mode: Coding</option>
+                <option value="learning">Mode: Learning</option>
+                <option value="research">Mode: Research</option>
+                <option value="reasoning">Mode: Reasoning</option>
+                <option value="analysis">Mode: Data &amp; File</option>
+                <option value="creative">Mode: Creative</option>
+                <option value="vision">Mode: Vision</option>
+              </select>
+            </div>
+            <div class="chat-toolbar-right">
+              <label class="toggle-chip" title="Google Search Grounding (aktif di Gemini Paid Tier; otomatis fallback di Free Tier)">
+                <input id="toggleWebSearch" type="checkbox" />
+                <span>Web Grounding</span>
+              </label>
+              <button id="btnRenameActiveChat" class="btn-ghost btn-xs" type="button">Ubah Nama</button>
+              <button id="btnClearActiveChat" class="btn-ghost btn-xs" type="button">Chat Baru</button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+          <div id="chatAttachmentPreview" class="attachment-preview hidden"></div>
+
+          <form id="chatForm" class="chat-composer">
+            <div class="composer-tools">
+              <label class="btn-icon-label" title="Upload File (PDF, TXT, CSV, JSON, Kode)">
+                <input id="chatFileInput" type="file" multiple accept=".pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.cpp,.sql" hidden />
+                <span>📎 File</span>
+              </label>
+              <label class="btn-icon-label" title="Upload Gambar (PNG, JPG, WEBP)">
+                <input id="chatImageInput" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <span>🖼️ Gambar</span>
+              </label>
+            </div>
+            <textarea id="chatInput" rows="1" placeholder="Tanyakan apa saja pada EMO... (Enter untuk kirim, Shift+Enter baris baru)" required></textarea>
+            <div class="composer-actions">
+              <button id="btnStopGeneration" class="btn-danger btn-sm hidden" type="button">■ Hentikan</button>
+              <button id="btnSendChat" class="btn-primary btn-sm" type="submit">Kirim</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="view-explore" class="view">
+          <div class="section-head">
+            <h2>Explore AI</h2>
+            <p>Akses cepat seluruh modul kecerdasan EMO dan template prompt siap pakai.</p>
+          </div>
+          <div id="exploreGrid" class="explore-grid"></div>
+        </section>
+
+        <section id="view-coding" class="view">
+          <div class="section-head">
+            <h2>AI Coding Assistant</h2>
+            <p>Buat kode produksi, deteksi bug, optimalkan performa, dan bedah arsitektur program.</p>
+          </div>
+          <div class="studio-layout">
+            <form id="codingForm" class="studio-panel">
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Bahasa / Stack</span>
+                  <select id="codingLang">
+                    <option>JavaScript / TypeScript</option>
+                    <option>Python</option>
+                    <option>HTML / CSS</option>
+                    <option>Java</option>
+                    <option>C++</option>
+                    <option>SQL / Database</option>
+                    <option>Kotlin (Android)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Jenis Tugas</span>
+                  <select id="codingTask">
+                    <option value="generate">Buat Kode / Fitur Baru</option>
+                    <option value="debug">Analisis &amp; Perbaiki Bug</option>
+                    <option value="optimize">Optimasi &amp; Refactoring</option>
+                    <option value="explain">Jelaskan Cara Kerja Kode</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Instruksi atau Deskripsi Masalah</span>
+                <textarea id="codingPrompt" rows="3" placeholder="Contoh: Buat endpoint Express rate-limiter atau perbaiki race condition berikut..." required></textarea>
+              </label>
+              <label class="field">
+                <span>Potongan Kode (Opsional untuk Debug/Optimasi)</span>
+                <textarea id="codingSnippet" class="code-input" rows="8" placeholder="// Tempel kode Anda di sini..."></textarea>
+              </label>
+              <div class="studio-actions">
+                <button class="btn-primary" type="submit">Proses dengan EMO Coding</button>
+                <button id="btnCodingToChat" class="btn-secondary" type="button">Lanjutkan di AI Chat</button>
+              </div>
+            </form>
+            <div class="studio-output-panel">
+              <div class="output-header">
+                <span>Output EMO Architect</span>
+                <button class="btn-ghost btn-xs copy-studio-btn" data-target="codingOutput" type="button">Salin Output</button>
+              </div>
+              <div id="codingOutput" class="studio-output markdown-body">
+                <p class="muted-placeholder">Hasil kode, analisis bug, dan penjelasan akan tampil secara real-time di sini.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-learning" class="view">
+          <div class="section-head">
+            <h2>AI Learning Assistant</h2>
+            <p>Belajar sistematis dengan rangkuman terstruktur, analogi jelas, dan latihan soal.</p>
+          </div>
+          <div class="studio-layout">
+            <form id="learningForm" class="studio-panel">
+              <label class="field">
+                <span>Topik atau Mata Pelajaran</span>
+                <input id="learningTopic" type="text" placeholder="Contoh: Aljabar Linear, Hukum Termodinamika, Struktur Data Graph" required />
+              </label>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Tingkat Pemahaman</span>
+                  <select id="learningLevel">
+                    <option>Pemula / Dasar</option>
+                    <option>SMP / SMA</option>
+                    <option>Mahasiswa / Menengah</option>
+                    <option>Profesional / Lanjut</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Format Pembelajaran</span>
+                  <select id="learningFormat">
+                    <option value="Penjelasan sistematis beserta analogi dan contoh">Penjelasan Sistematis</option>
+                    <option value="Rangkuman inti materi dalam poin-poin penting">Rangkuman Materi</option>
+                    <option value="5 soal latihan bertingkat lengkap dengan pembahasan langkah demi langkah">Latihan Soal &amp; Pembahasan</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Pertanyaan Spesifik (Opsional)</span>
+                <textarea id="learningNotes" rows="4" placeholder="Bagian mana yang masih sulit dipahami?"></textarea>
+              </label>
+              <button class="btn-primary" type="submit">Mulai Sesi Belajar</button>
+            </form>
+            <div class="studio-output-panel">
+              <div class="output-header">
+                <span>Materi EMO Learning</span>
+                <button class="btn-ghost btn-xs copy-studio-btn" data-target="learningOutput" type="button">Salin Materi</button>
+              </div>
+              <div id="learningOutput" class="studio-output markdown-body">
+                <p class="muted-placeholder">Materi pembelajaran terstruktur akan muncul di sini.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-research" class="view">
+          <div class="section-head">
+            <h2>AI Research Assistant</h2>
+            <p>Riset mendalam dengan Google Search Grounding (Paid Tier / auto-fallback di Free Tier), pemisahan fakta &amp; opini, serta referensi sumber.</p>
+          </div>
+          <div class="studio-layout">
+            <form id="researchForm" class="studio-panel">
+              <label class="field">
+                <span>Topik atau Pertanyaan Riset</span>
+                <textarea id="researchQuery" rows="4" placeholder="Contoh: Perkembangan standar WebGPU 2026 dan adopsinya pada browser mobile" required></textarea>
+              </label>
+              <label class="field">
+                <span>Fokus Analisis</span>
+                <select id="researchDepth">
+                  <option value="Rangkuman eksekutif, fakta terverifikasi vs opini, serta poin perbandingan">Sintesis &amp; Fakta vs Opini</option>
+                  <option value="Perbandingan pro, kontra, dan implikasi teknis/bisnis">Analisis Komparatif</option>
+                  <option value="Ringkasan literatur dan daftar pertanyaan riset lanjutan">Telaah Literatur</option>
+                </select>
+              </label>
+              <label class="toggle-chip">
+                <input id="researchGroundingToggle" type="checkbox" />
+                <span>Aktifkan Google Search Grounding (Paid Tier; auto-fallback jika Free Tier)</span>
+              </label>
+              <button class="btn-primary" type="submit">Jalankan Riset</button>
+            </form>
+            <div class="studio-output-panel">
+              <div class="output-header">
+                <span>Laporan Riset EMO</span>
+                <button class="btn-ghost btn-xs copy-studio-btn" data-target="researchOutput" type="button">Salin Riset</button>
+              </div>
+              <div id="researchOutput" class="studio-output markdown-body">
+                <p class="muted-placeholder">Hasil sintesis riset dan sumber referensi akan ditampilkan di sini.</p>
+              </div>
+              <div id="researchSources" class="sources-box hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-creative" class="view">
+          <div class="section-head">
+            <h2>AI Creative Studio</h2>
+            <p>Kembangkan artikel, konsep bisnis, cerita, skrip presentasi, dan strategi konten kreatif.</p>
+          </div>
+          <div class="studio-layout">
+            <form id="creativeForm" class="studio-panel">
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Jenis Karya</span>
+                  <select id="creativeType">
+                    <option>Artikel Mendalam</option>
+                    <option>Konsep Bisnis &amp; Value Proposition</option>
+                    <option>Outline &amp; Naskah Presentasi</option>
+                    <option>Cerita Fiksi / Narasi</option>
+                    <option>Strategi Konten &amp; Copywriting</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Target Audiens</span>
+                  <input id="creativeAudience" type="text" placeholder="Contoh: Founder startup, pelajar, pembaca umum" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Brief / Ide Utama</span>
+                <textarea id="creativeBrief" rows="5" placeholder="Jelaskan tema, pesan utama, atau batasan yang diinginkan..." required></textarea>
+              </label>
+              <button class="btn-primary" type="submit">Ciptakan Karya</button>
+            </form>
+            <div class="studio-output-panel">
+              <div class="output-header">
+                <span>Kanvas Kreatif EMO</span>
+                <button class="btn-ghost btn-xs copy-studio-btn" data-target="creativeOutput" type="button">Salin Karya</button>
+              </div>
+              <div id="creativeOutput" class="studio-output markdown-body">
+                <p class="muted-placeholder">Hasil kreasi Anda akan mengalir secara real-time di sini.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-analysis" class="view">
+          <div class="section-head">
+            <h2>AI File &amp; Image Analysis</h2>
+            <p>Unggah PDF, CSV, JSON, kode, atau gambar (diagram, grafik, teks) untuk dianalisis secara multimodal.</p>
+          </div>
+          <div class="studio-layout">
+            <form id="analysisForm" class="studio-panel">
+              <label class="upload-dropzone" id="analysisDropzone">
+                <input id="analysisFileInput" type="file" accept=".pdf,.txt,.md,.csv,.json,.js,.py,.html,image/png,image/jpeg,image/webp" hidden />
+                <strong>Klik atau seret file / gambar ke sini</strong>
+                <span>Mendukung PDF, Gambar (PNG/JPG/WEBP), CSV, JSON, TXT, &amp; Kode (maks ~3 MB)</span>
+              </label>
+              <div id="analysisFilePreview" class="analysis-file-meta hidden"></div>
+              <label class="field">
+                <span>Tujuan Analisis</span>
+                <select id="analysisPreset">
+                  <option value="Rangkum isi dokumen/gambar ini secara komprehensif beserta poin-poin kuncinya.">Rangkuman Komprehensif</option>
+                  <option value="Analisis data, angka, tabel, atau grafik yang ada di dalamnya, lalu buat temuan utama.">Analisis Data / Gr
